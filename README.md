@@ -117,6 +117,12 @@ Currently, Arizona Digital supports the two most recent [minor releases of Arizo
 - `composer update` is supposed to get the latest available based on the [version constraints](https://getcomposer.org/doc/articles/versions.md#summary) in your composer.json file, and also apply patches if they exist.
 - `composer require "az-digital/az_quickstart:2.7.0" --update-no-dev` Will pin to a specific version of Quickstart without dev dependencies. You can update your site, incrementing the version number whenever you want to update, or use version constraints with `composer update --no-dev` to only update to a tagged version.
 
+**Important** When a Quickstart update adds, changes, or removes a composer patch for a package whose version stays the same, running composer once won't apply that change. The version of [composer-patches](https://github.com/cweagans/composer-patches) used here only notices patch changes from Quickstart's `composer.json` on the next composer run. After updating Quickstart, run composer a second time (leave off `--no-dev` if your site uses dev dependencies):
+```
+composer install --no-dev
+```
+On the second run, composer reports `Removing package ... so that it can be re-installed and re-patched.` for each affected package. If no patches changed, it does nothing. Sites that deploy by running `composer install` into a new, empty build directory aren't affected. See [az-digital/az_quickstart#6369](https://github.com/az-digital/az_quickstart/issues/6369).
+
 Once your site's codebase is up to date, it is important to run database updates and distribution updates.
 
 **Important** Always create a backup before running database updates or importing distribution updates.
